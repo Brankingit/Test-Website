@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laneway Coffee Co. - Specialty Coffee in Melbourne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Darker+Grotesque:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #F5F1E8;
+            --coffee: #3D2817;
+            --terracotta: #D4845C;
+            --sage: #8FA089;
+            --charcoal: #2B2B2B;
+            --warm-white: #FFFEF9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Darker Grotesque', sans-serif;
+            background-color: var(--cream);
+            color: var(--coffee);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(245,241,232,0.95), rgba(245,241,232,0));
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--coffee);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--coffee);
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--terracotta);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(212,132,92,0.08) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, 30px) rotate(5deg); }
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            animation: fadeInLeft 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--coffee);
+        }
+
+        .hero-content h1 .accent {
+            font-weight: 600;
+            color: var(--terracotta);
+            display: block;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: var(--charcoal);
+            opacity: 0.85;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--terracotta);
+            color: var(--warm-white);
+            box-shadow: 0 4px 15px rgba(212,132,92,0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #C17349;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212,132,92,0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--coffee);
+            border: 2px solid var(--coffee);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--coffee);
+            color: var(--warm-white);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: fadeInRight 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .coffee-illustration {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--terracotta) 0%, #B86F49 100%);
+            border-radius: 50% 50% 0 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(61,40,23,0.15);
+        }
+
+        .coffee-cup {
+            font-size: 12rem;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 5%;
+            background: linear-gradient(to bottom, var(--cream) 0%, var(--warm-white) 100%);
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            font-weight: 400;
+            color: var(--coffee);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--warm-white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(61,40,23,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--terracotta), var(--sage));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(61,40,23,0.1);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--coffee);
+        }
+
+        .feature-card p {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            opacity: 0.8;
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 8rem 5%;
+            background: var(--warm-white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: var(--cream);
+            padding: 2.5rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-item:hover {
+            border-left-color: var(--terracotta);
+            transform: translateX(5px);
+        }
+
+        .menu-item h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--coffee);
+        }
+
+        .menu-item .price {
+            color: var(--terracotta);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .menu-item p {
+            color: var(--charcoal);
+            opacity: 0.8;
+        }
+
+        /* Location Section */
+        .location {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg, var(--coffee) 0%, #2B1A10 100%);
+            color: var(--warm-white);
+            text-align: center;
+        }
+
+        .location .section-title {
+            color: var(--warm-white);
+        }
+
+        .location-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .location-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .location-detail {
+            text-align: left;
+        }
+
+        .location-detail h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--terracotta);
+        }
+
+        .location-detail p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--charcoal);
+            color: var(--cream);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--cream);
+            font-size: 1.8rem;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: var(--terracotta);
+        }
+
+        footer p {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 8rem;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-image {
+                margin-top: 3rem;
+            }
+
+            .coffee-illustration {
+                width: 350px;
+                height: 350px;
+            }
+
+            .coffee-cup {
+                font-size: 8rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Laneway Coffee Co.</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#location">Location</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>
+                Where Melbourne's
+                <span class="accent">Coffee Culture Lives</span>
+            </h1>
+            <p>Handcrafted specialty coffee, fresh pastries, and a warm welcome in the heart of Melbourne's iconic laneways.</p>
+            <div class="cta-buttons">
+                <a href="#menu" class="btn btn-primary">View Our Menu</a>
+                <a href="#location" class="btn btn-secondary">Visit Us</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="coffee-illustration">
+                <div class="coffee-cup">☕</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="features">
+        <h2 class="section-title">What Makes Us Special</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Ethically Sourced</h3>
+                <p>Direct trade relationships with farmers ensuring quality beans and fair practices.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🍳</div>
+                <h3>Expert Baristas</h3>
+                <p>Award-winning team passionate about crafting the perfect cup every time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🥐</div>
+                <h3>Fresh Daily</h3>
+                <p>House-baked pastries and treats made fresh each morning by local bakers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <h2 class="section-title">Our Menu Highlights</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h4>Signature Flat White</h4>
+                <span class="price">$4.80</span>
+                <p>Velvety microfoam meets our house blend for the quintessential Melbourne experience.</p>
+            </div>
+            <div class="menu-item">
+                <h4>Cold Brew</h4>
+                <span class="price">$6.00</span>
+                <p>Smooth, naturally sweet, steeped for 18 hours. Perfect for warm Melbourne days.</p>
+            </div>
+            <div class="menu-item">
+                <h4>Almond Croissant</h4>
+                <span class="price">$6.50</span>
+                <p>Buttery, flaky, filled with almond cream. Baked fresh daily by our pastry chef.</p>
+            </div>
+            <div class="menu-item">
+                <h4>Smashed Avo on Sourdough</h4>
+                <span class="price">$16.00</span>
+                <p>Local organic avocado, heirloom tomatoes, feta, dukkah on house-made sourdough.</p>
+            </div>
+            <div class="menu-item">
+                <h4>Chai Latte</h4>
+                <span class="price">$5.50</span>
+                <p>House-blended spices with your choice of milk. Warming and aromatic.</p>
+            </div>
+            <div class="menu-item">
+                <h4>Bacon & Egg Roll</h4>
+                <span class="price">$12.00</span>
+                <p>Free-range eggs, crispy bacon, homemade relish on a soft Turkish roll.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="location">
+        <h2 class="section-title">Find Us</h2>
+        <div class="location-content">
+            <div class="location-details">
+                <div class="location-detail">
+                    <h4>Address</h4>
+                    <p>45 Centre Place<br>Melbourne VIC 3000<br>Hidden in the laneway magic</p>
+                </div>
+                <div class="location-detail">
+                    <h4>Hours</h4>
+                    <p>Monday - Friday: 7am - 4pm<br>Saturday - Sunday: 8am - 3pm<br>Public Holidays: 8am - 2pm</p>
+                </div>
+                <div class="location-detail">
+                    <h4>Contact</h4>
+                    <p>Phone: (03) 9123 4567<br>Email: hello@lanewaycoffee.com.au<br>@lanewaycoffeeco</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Email">✉️</a>
+        </div>
+        <p>&copy; 2026 Laneway Coffee Co. All rights reserved. Made with ❤️ in Melbourne.</p>
+    </footer>
+</body>
+</html>
